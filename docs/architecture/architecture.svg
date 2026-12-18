@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#0d1117"/>
+
+  <!-- Title -->
+  <text x="400" y="40" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#ff4444">caldera-mcp-server</text>
+  <text x="400" y="62" text-anchor="middle" font-family="monospace" font-size="12" fill="#8b949e">AI-driven adversary emulation via MCP</text>
+
+  <!-- Box 1: Orchestrate -->
+  <rect x="250" y="85" width="300" height="65" rx="8" fill="#1c2128" stroke="#388bfd" stroke-width="2"/>
+  <text x="400" y="110" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#388bfd">IBM watsonx Orchestrate</text>
+  <text x="400" y="130" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b949e">AI reasoning · tool selection · planning</text>
+  <text x="400" y="146" text-anchor="middle" font-family="monospace" font-size="10" fill="#8b949e">☁️  IBM Cloud</text>
+
+  <!-- Arrow 1 -->
+  <line x1="400" y1="150" x2="400" y2="185" stroke="#388bfd" stroke-width="2" stroke-dasharray="5,3"/>
+  <polygon points="394,183 400,195 406,183" fill="#388bfd"/>
+  <text x="500" y="172" font-family="monospace" font-size="10" fill="#388bfd">HTTPS + Bearer Token</text>
+  <text x="500" y="184" font-family="monospace" font-size="10" fill="#388bfd">MCP Streamable HTTP</text>
+
+  <!-- Box 2: Caddy -->
+  <rect x="250" y="195" width="300" height="60" rx="8" fill="#1c2128" stroke="#3fb950" stroke-width="2"/>
+  <text x="400" y="220" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#3fb950">Caddy Reverse Proxy</text>
+  <text x="400" y="238" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b949e">TLS termination · Bearer token auth</text>
+  <text x="400" y="250" text-anchor="middle" font-family="monospace" font-size="10" fill="#8b949e">:443 / :8443  —  public</text>
+
+  <!-- Arrow 2 -->
+  <line x1="400" y1="255" x2="400" y2="288" stroke="#3fb950" stroke-width="2" stroke-dasharray="5,3"/>
+  <polygon points="394,286 400,298 406,286" fill="#3fb950"/>
+  <text x="500" y="276" font-family="monospace" font-size="10" fill="#3fb950">HTTP internal</text>
+
+  <!-- Box 3: MCP Server (highlighted) -->
+  <rect x="220" y="298" width="360" height="70" rx="8" fill="#2d1b1b" stroke="#ff4444" stroke-width="2.5"/>
+  <text x="400" y="323" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#ff4444">caldera-mcp-server</text>
+  <text x="400" y="343" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b949e">25 MCP tools  ·  Streamable HTTP  ·  FastMCP</text>
+  <text x="400" y="360" text-anchor="middle" font-family="monospace" font-size="10" fill="#8b949e">127.0.0.1:8891  —  internal only</text>
+
+  <!-- Arrow 3 -->
+  <line x1="400" y1="368" x2="400" y2="400" stroke="#ff4444" stroke-width="2" stroke-dasharray="5,3"/>
+  <polygon points="394,398 400,410 406,398" fill="#ff4444"/>
+  <text x="500" y="388" font-family="monospace" font-size="10" fill="#ff4444">REST API v2</text>
+
+  <!-- Box 4: CALDERA -->
+  <rect x="250" y="410" width="300" height="65" rx="8" fill="#1c2128" stroke="#d29922" stroke-width="2"/>
+  <text x="400" y="435" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#d29922">MITRE CALDERA v5.3.0</text>
+  <text x="400" y="453" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b949e">2,072 ATT&amp;CK techniques · 12 plugins</text>
+  <text x="400" y="468" text-anchor="middle" font-family="monospace" font-size="10" fill="#8b949e">127.0.0.1:8890  —  internal only</text>
+
+  <!-- Arrow 4 -->
+  <line x1="400" y1="475" x2="400" y2="507" stroke="#d29922" stroke-width="2" stroke-dasharray="5,3"/>
+  <polygon points="394,505 400,517 406,505" fill="#d29922"/>
+  <text x="500" y="495" font-family="monospace" font-size="10" fill="#d29922">HTTP agent beacon</text>
+
+  <!-- Box 5: Agents -->
+  <rect x="250" y="517" width="300" height="55" rx="8" fill="#1c2128" stroke="#a371f7" stroke-width="2"/>
+  <text x="400" y="540" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#a371f7">Sandcat Agents</text>
+  <text x="400" y="558" text-anchor="middle" font-family="monospace" font-size="11" fill="#8b949e">Linux · Windows · macOS lab endpoints</text>
+
+  <!-- Tool count badges -->
+  <rect x="30" y="298" width="160" height="70" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="110" y="320" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#ff4444">25 MCP Tools</text>
+  <text x="110" y="338" text-anchor="middle" font-family="monospace" font-size="10" fill="#8b949e">10 read tools</text>
+  <text x="110" y="352" text-anchor="middle" font-family="monospace" font-size="10" fill="#8b949e">15 write tools</text>
+  <text x="110" y="366" text-anchor="middle" font-family="monospace" font-size="10" fill="#3fb950">✓ clean output</text>
+
+  <!-- Compatible with -->
+  <rect x="610" y="85" width="160" height="100" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="690" y="107" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#8b949e">Works with</text>
+  <text x="690" y="125" text-anchor="middle" font-family="monospace" font-size="10" fill="#388bfd">✓ IBM Orchestrate</text>
+  <text x="690" y="141" text-anchor="middle" font-family="monospace" font-size="10" fill="#388bfd">✓ Claude</text>
+  <text x="690" y="157" text-anchor="middle" font-family="monospace" font-size="10" fill="#388bfd">✓ GPT</text>
+  <text x="690" y="173" text-anchor="middle" font-family="monospace" font-size="10" fill="#388bfd">✓ Any MCP client</text>
+</svg>

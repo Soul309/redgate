@@ -9,6 +9,8 @@
 
 ---
 
+![Architecture](docs/architecture/architecture.svg)
+
 ## What Is This?
 
 This is a **standalone MCP (Model Context Protocol) server** that exposes [MITRE CALDERA's](https://github.com/apache/caldera) REST API v2 as **25 structured tools** for use with any MCP-compatible AI assistant.
