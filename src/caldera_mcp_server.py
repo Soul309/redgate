@@ -33,8 +33,15 @@ log = logging.getLogger("caldera-mcp")
 
 # ── Config ────────────────────────────────────────────────────────────────────
 CALDERA_URL     = os.environ.get("CALDERA_URL",      "http://127.0.0.1:8888")
-CALDERA_API_KEY = os.environ.get("CALDERA_API_KEY",  "ADMIN123")
+CALDERA_API_KEY = os.environ.get("CALDERA_API_KEY")
 REQUEST_TIMEOUT = int(os.environ.get("REQUEST_TIMEOUT", "15"))
+
+if not CALDERA_API_KEY:
+    raise ValueError(
+        "CALDERA_API_KEY environment variable is not set.\n"
+        "Copy .env.example to .env and set your CALDERA API key.\n"
+        "Example: CALDERA_API_KEY=your-api-key-here"
+    )
 
 # ── MCP server ────────────────────────────────────────────────────────────────
 mcp = FastMCP(
