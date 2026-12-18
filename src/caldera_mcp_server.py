@@ -841,108 +841,6 @@ def list_caldera_payloads() -> dict:
         return {"error": str(e)}
 
 
-# ── A17: Wait For Operation ───────────────────────────────────────────────────
-@mcp.tool()
-def wait_for_operation(
-    operation_id: str,
-    timeout_seconds: int = 300,
-    poll_interval: int = 10,
-) -> dict:
-    """
-    Poll a CALDERA operation until it finishes, then return the full report.
-    Blocks until the operation state is finished or the timeout is reached.
-
-    Args:
-        operation_id:    ID of the operation to wait for.
-        timeout_seconds: Maximum seconds to wait before giving up (default: 300).
-        poll_interval:   Seconds between status checks (default: 10).
-    """
-    import time
-
-    try:
-        elapsed = 0
-        last_state = "unknown"
-        while elapsed < timeout_seconds:
-            op = _caldera_get(f"/operations/{operation_id}")
-            last_state = op.get("state", "")
-            log.info("wait_for_operation: id=%s state=%s elapsed=%ds", operation_id, last_state, elapsed)
-
-            if last_state == "finished":
-                url = f"{CALDERA_URL}/api/v2/operations/{operation_id}/report"
-                resp = requests.post(
-                    url,
-                    headers=_headers(),
-                    json={"enable_agent_output": True},
-                    timeout=REQUEST_TIMEOUT,
-                )
-                resp.raise_for_status()
-                raw = resp.json()
-
-                parsed_steps = []
-                for paw, paw_data in raw.get("steps", {}).items():
-                    for s in paw_data.get("steps", []):
-                        output = s.get("output", {})
-                        if isinstance(output, dict):
-                            stdout    = output.get("stdout", "").strip()
-                            stderr    = output.get("stderr", "").strip()
-                            exit_code = output.get("exit_code", "")
-                        else:
-                            stdout    = str(output).strip()
-                            stderr    = ""
-                            exit_code = ""
-
-                        status     = s.get("status", 0)
-                        status_str = {0: "success", -2: "failed", -3: "timeout", 1: "queued"}.get(status, str(status))
-                        attack     = s.get("attack", {})
-
-                        parsed_steps.append({
-                            "agent_paw":      paw,
-                            "link_id":        s.get("link_id"),
-                            "name":           s.get("name"),
-                            "command":        s.get("plaintext_command", s.get("command", "")),
-                            "tactic":         attack.get("tactic"),
-                            "technique_id":   attack.get("technique_id"),
-                            "technique_name": attack.get("technique_name"),
-                            "status":         status_str,
-                            "exit_code":      exit_code,
-                            "stdout":         stdout,
-                            "stderr":         stderr,
-                            "run_time":       s.get("run"),
-                        })
-
-                success       = sum(1 for s in parsed_steps if s["status"] == "success")
-                failed        = sum(1 for s in parsed_steps if s["status"] == "failed")
-                timeout_count = sum(1 for s in parsed_steps if s["status"] == "timeout")
-
-                return {
-                    "status":          "finished",
-                    "operation_id":    operation_id,
-                    "operation_name":  raw.get("name"),
-                    "elapsed_seconds": elapsed,
-                    "start":           raw.get("start"),
-                    "finish":          raw.get("finish"),
-                    "summary": {
-                        "total":   len(parsed_steps),
-                        "success": success,
-                        "failed":  failed,
-                        "timeout": timeout_count,
-                    },
-                    "steps": parsed_steps,
-                }
-
-            time.sleep(poll_interval)
-            elapsed += poll_interval
-
-        return {
-            "status":          "timeout",
-            "operation_id":    operation_id,
-            "elapsed_seconds": elapsed,
-            "last_state":      last_state,
-            "message":         f"Operation did not finish within {timeout_seconds}s. Last state: {last_state}",
-        }
-    except Exception as e:
-        return {"error": str(e)}
-
 
 # ══════════════════════════════════════════════════════════════════════════════
 #  ENTRY POINT
@@ -952,7 +850,7 @@ if __name__ == "__main__":
     port = int(os.environ.get("MCP_PORT", "8891"))
     log.info("Starting CALDERA MCP Server (Full Power) on %s:%s", host, port)
     log.info("CALDERA backend: %s", CALDERA_URL)
-    log.info("Total tools: read(10) + write(15) + new(2) = 27")
+    log.info("Total tools: read(10) + write(15) + new(1) = 26")
     mcp.run(
         transport="streamable-http",
         host=host,
