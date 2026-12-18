@@ -212,16 +212,6 @@ caldera-mcp-server/
 
 ---
 
-## Roadmap
-
-- [ ] Phase D — Security hardening (non-root, rate limiting, IP allowlist)
-- [ ] Phase E — Detection gap analysis tools
-- [ ] Phase F — AI enhancement (plan from threat actor, ATT&CK Navigator export)
-- [ ] PyPI package (`pip install caldera-mcp-server`)
-- [ ] GitHub Actions CI
-
----
-
 ## License
 
 MIT — free to use, modify, and distribute.
